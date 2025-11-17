@@ -1,0 +1,66 @@
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.carousel {
+    margin: 0 auto;
+    padding: 20px 0;
+    overflow: hidden;
+    display: flex;
+}
+
+.group {
+    display: flex;
+    gap: 20px;
+    animation: scrolling 10s linear infinite;
+    padding-left: 20px;
+}
+
+.item {
+    height: 200px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid #ededed;
+}
+
+.item img {
+    height: 80%;
+    width: auto;
+}
+
+/* ! Animation */
+@keyframes scrolling {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* ! to stop animation */
+.carousel:hover .group {
+    animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+    .group {
+        animation: scrolling linear 15s infinite;
+        gap: 10px;
+        padding-left: 10px;
+    }
+
+    .item {
+        width: 33.333vw;
+        height: auto;
+        aspect-ratio: 3/2;
+        border-radius: 15px;
+    }
+}
